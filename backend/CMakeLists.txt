@@ -12,6 +12,7 @@ endif()
 add_library(schoolc_core
   src/automaton.cpp
   src/lexer.cpp
+    src/parser.cpp
 )
 target_include_directories(schoolc_core PUBLIC include)
 
@@ -24,3 +25,6 @@ add_test(NAME automaton COMMAND test_automaton)
 add_executable(test_lexer tests/test_lexer.cpp)
 target_link_libraries(test_lexer PRIVATE schoolc_core)
 add_test(NAME lexer COMMAND test_lexer)
+add_executable(test_parser tests/test_parser.cpp)
+target_link_libraries(test_parser PRIVATE schoolc_core)
+add_test(NAME parser COMMAND test_parser)

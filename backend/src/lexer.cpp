@@ -118,6 +118,7 @@ LexResult tokenize(const std::string& source) {
         std::string shown;
         unsigned char uc = static_cast<unsigned char>(c);
         if (uc >= 0x80) {
+            // Skip the continuation bytes of a multi-byte UTF-8 character.
             while (i + n < source.size() &&
                    (static_cast<unsigned char>(source[i + n]) & 0xC0) == 0x80)
                 ++n;
