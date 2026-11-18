@@ -11,6 +11,7 @@ endif()
 
 add_library(schoolc_core
   src/automaton.cpp
+  src/lexer.cpp
 )
 target_include_directories(schoolc_core PUBLIC include)
 
@@ -19,3 +20,7 @@ enable_testing()
 add_executable(test_automaton tests/test_automaton.cpp)
 target_link_libraries(test_automaton PRIVATE schoolc_core)
 add_test(NAME automaton COMMAND test_automaton)
+
+add_executable(test_lexer tests/test_lexer.cpp)
+target_link_libraries(test_lexer PRIVATE schoolc_core)
+add_test(NAME lexer COMMAND test_lexer)
