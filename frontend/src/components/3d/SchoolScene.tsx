@@ -1,4 +1,3 @@
-
 import { OrbitControls } from "@react-three/drei";
 import Room from "./Room";
 
@@ -58,19 +57,23 @@ export default function SchoolScene({
 
       {/* Generate all rooms dynamically */}
       {school.rooms.map((room) => {
-        // Find the room's door
-        const door = school.openings.find(
-          (opening) =>
-            opening.roomId === room.id &&
-            opening.type === "door"
-        );
+        // Find all doors belonging to this room
+        const doorSides = school.openings
+          .filter(
+            (opening) =>
+              opening.roomId === room.id &&
+              opening.type === "door"
+          )
+          .map((opening) => opening.side);
 
-        // Find the room's window
-        const window = school.openings.find(
-          (opening) =>
-            opening.roomId === room.id &&
-            opening.type === "window"
-        );
+        // Find all windows belonging to this room
+        const windowSides = school.openings
+          .filter(
+            (opening) =>
+              opening.roomId === room.id &&
+              opening.type === "window"
+          )
+          .map((opening) => opening.side);
 
         // Hallways are open corridors without walls
         if (room.type === "hallway") {
@@ -102,8 +105,8 @@ export default function SchoolScene({
             depth={room.depth}
             height={room.height}
             color={roomColors[room.type]}
-            doorSide={door?.side}
-            windowSide={window?.side}
+            doorSides={doorSides}
+            windowSides={windowSides}
           />
         );
       })}

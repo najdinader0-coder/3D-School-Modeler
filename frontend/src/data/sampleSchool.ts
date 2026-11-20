@@ -74,6 +74,7 @@ openings: [
 
   { type: "window", roomId: "C101", side: "NORTH" },
   { type: "window", roomId: "MainLibrary", side: "EAST" },
+  { type: "window", roomId: "C101", side: "WEST" },
 ],
 
 };

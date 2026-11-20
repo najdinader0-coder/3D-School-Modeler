@@ -12,8 +12,8 @@ export type RoomProps = {
   depth: number;
   height?: number;
   color: string;
-  doorSide?: WallSide;
-  windowSide?: WallSide;
+  doorSides?: WallSide[];
+  windowSides?: WallSide[];
 };
 
 type WallProps = {
@@ -138,8 +138,8 @@ export default function Room({
   depth,
   height = 3,
   color,
-  doorSide,
-  windowSide,
+  doorSides = [],
+  windowSides = [],
 }: RoomProps) {
   const sides: WallSide[] = ["NORTH", "SOUTH", "WEST", "EAST"];
 
@@ -170,12 +170,14 @@ export default function Room({
             position={position}
             rotation={[0, isHorizontal ? 0 : Math.PI / 2, 0]}
           >
-            <Wall
-              length={isHorizontal ? width : depth}
-              height={height}
-              hasDoor={doorSide === side}
-              hasWindow={windowSide === side}
-            />
+           <Wall
+             length={isHorizontal ? width : depth}
+             height={height}
+             hasDoor={doorSides.includes(side)}
+             hasWindow={
+                windowSides.includes(side) && !doorSides.includes(side)
+             }
+           />
           </group>
         );
       })}
