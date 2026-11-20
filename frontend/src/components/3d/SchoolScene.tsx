@@ -1,82 +1,119 @@
+
 import { OrbitControls } from "@react-three/drei";
 import Room from "./Room";
 
-export default function SchoolScene() {
+import { sampleSchool } from "../../data/sampleSchool";
+import type { SchoolModel, RoomType } from "../../types/school";
+
+// Colors for different room types
+const roomColors: Record<RoomType, string> = {
+  classroom: "#93c5fd",
+  library: "#86efac",
+  lab: "#fcd34d",
+  office: "#f9a8d4",
+  hallway: "#cbd5e1",
+};
+
+type SchoolSceneProps = {
+  school?: SchoolModel;
+};
+
+export default function SchoolScene({
+  school = sampleSchool,
+}: SchoolSceneProps) {
   return (
     <>
       {/* Lighting */}
       <ambientLight intensity={1.5} />
+
       <directionalLight
         position={[15, 20, 10]}
         intensity={2}
       />
 
-      {/* Ground */}
+      {/* School ground */}
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
-        position={[15, -0.15, 10]}
+        position={[
+          school.width / 2,
+          -0.15,
+          school.depth / 2,
+        ]}
       >
-        <planeGeometry args={[30, 20]} />
+        <planeGeometry
+          args={[school.width, school.depth]}
+        />
         <meshStandardMaterial color="#d6e6d0" />
       </mesh>
 
       {/* Grid */}
       <gridHelper
-        args={[30, 30]}
-        position={[15, -0.08, 10]}
+        args={[Math.max(school.width, school.depth), 30]}
+        position={[
+          school.width / 2,
+          -0.08,
+          school.depth / 2,
+        ]}
       />
 
-      {/* Classrooms */}
-     
-        <Room
-        name="Classroom A"
-        x={1}
-        z={1}
-        width={8}
-        depth={6}
-        height={3}
-        color="#93c5fd"
-        doorSide="SOUTH"
-        />
+      {/* Generate all rooms dynamically */}
+      {school.rooms.map((room) => {
+        // Find the room's door
+        const door = school.openings.find(
+          (opening) =>
+            opening.roomId === room.id &&
+            opening.type === "door"
+        );
 
+        // Find the room's window
+        const window = school.openings.find(
+          (opening) =>
+            opening.roomId === room.id &&
+            opening.type === "window"
+        );
 
-      <Room
-        name="Classroom B"
-        x={10}
-        z={1}
-        width={8}
-        depth={6}
-        color="#fcd34d"
-        doorSide="SOUTH"
-      />
+        // Hallways are open corridors without walls
+        if (room.type === "hallway") {
+          return (
+            <mesh
+              key={room.id}
+              position={[
+                room.x + room.width / 2,
+                0,
+                room.z + room.depth / 2,
+              ]}
+            >
+              <boxGeometry
+                args={[room.width, 0.1, room.depth]}
+              />
+              <meshStandardMaterial color={roomColors.hallway} />
+            </mesh>
+          );
+        }
 
-      {/* Library */}
-      
-        <Room
-        name="Library"
-        x={20}
-        z={1}
-        width={8}
-        depth={6}
-        height={3}
-        color="#86efac"
-        doorSide="SOUTH"
-        windowSide="NORTH"
-        />
-
-
-      {/* Hallway */}
-      <mesh position={[14.5, 0, 9.5]}>
-        <boxGeometry args={[27, 0.1, 3]} />
-        <meshStandardMaterial color="#cbd5e1" />
-      </mesh>
+        // Generate classrooms, labs, libraries, and offices
+        return (
+          <Room
+            key={room.id}
+            name={room.id}
+            x={room.x}
+            z={room.z}
+            width={room.width}
+            depth={room.depth}
+            height={room.height}
+            color={roomColors[room.type]}
+            doorSide={door?.side}
+            windowSide={window?.side}
+          />
+        );
+      })}
 
       {/* Camera controls */}
       <OrbitControls
         makeDefault
-        target={[15, 0, 10]}
+        target={[school.width / 2, 0, school.depth / 2]}
         minDistance={5}
-        maxDistance={70}
+        maxDistance={80}
         maxPolarAngle={Math.PI / 2.1}
       />
     </>
