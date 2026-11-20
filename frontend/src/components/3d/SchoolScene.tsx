@@ -27,14 +27,18 @@ export default function SchoolScene() {
       />
 
       {/* Classrooms */}
-      <Room
+     
+        <Room
         name="Classroom A"
         x={1}
         z={1}
         width={8}
         depth={6}
+        height={3}
         color="#93c5fd"
-      />
+        doorSide="SOUTH"
+        />
+
 
       <Room
         name="Classroom B"
@@ -43,17 +47,23 @@ export default function SchoolScene() {
         width={8}
         depth={6}
         color="#fcd34d"
+        doorSide="SOUTH"
       />
 
       {/* Library */}
-      <Room
+      
+        <Room
         name="Library"
         x={20}
         z={1}
         width={8}
         depth={6}
+        height={3}
         color="#86efac"
-      />
+        doorSide="SOUTH"
+        windowSide="NORTH"
+        />
+
 
       {/* Hallway */}
       <mesh position={[14.5, 0, 9.5]}>
