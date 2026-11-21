@@ -39,6 +39,8 @@ int main() {
     CHECK(has(code, "{\"type\": \"door\", \"roomId\": \"C101\", \"side\": \"SOUTH\"}"));
     CHECK(has(code, "{\"type\": \"window\", \"roomId\": \"C101\", \"side\": \"NORTH\"}"));
     CHECK(has(code, "def build_room(room):"));
+        CHECK(has(code, "def build_classroom_furniture(room, t):"));
+    CHECK(has(code, "if room[\"type\"] == \"classroom\":"));
     CHECK(has(code, "app.run()"));
     CHECK(!code.empty() && code.back() == '\n');
 

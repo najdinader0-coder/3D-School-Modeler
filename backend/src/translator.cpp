@@ -35,6 +35,14 @@ DOOR_WIDTH = 1.2
 DOOR_HEIGHT = 2.1
 WINDOW_WIDTH = 1.5
 
+DESK_COLOR = "#8b5a2b"
+CHAIR_COLOR = "#3b6ea5"
+DESK_W, DESK_D, DESK_H = 1.0, 0.6, 0.75
+TEACHER_DESK_W, TEACHER_DESK_D = 1.6, 0.7
+CHAIR_W, CHAIR_D = 0.45, 0.45
+CHAIR_SEAT_H, CHAIR_BACK_H = 0.45, 0.9
+COL_PITCH, ROW_PITCH = 1.6, 1.4
+
 
 def box(x0, x1, y0, y1, z0, z1, hex_color):
     """Axis-aligned box from SchoolLang min/max coordinates (z is mirrored for Ursina)."""
@@ -80,6 +88,47 @@ def build_wall(axis, a0, a1, p0, p1, height, kind):
         if glass is not None:
             glass.alpha = 0.45
 
+def build_desk(cx, cz, w, d, h):
+    """A desk centered at (cx, cz): a top slab and four legs."""
+    x0, x1, z0, z1 = cx - w / 2, cx + w / 2, cz - d / 2, cz + d / 2
+    top, leg = 0.05, 0.05
+    box(x0, x1, h - top, h, z0, z1, DESK_COLOR)
+    for lx0, lx1 in ((x0, x0 + leg), (x1 - leg, x1)):
+        for lz0, lz1 in ((z0, z0 + leg), (z1 - leg, z1)):
+            box(lx0, lx1, 0, h - top, lz0, lz1, DESK_COLOR)
+
+
+def build_chair(cx, cz):
+    """A chair centered at (cx, cz), facing north (toward the teacher)."""
+    x0, x1, z0, z1 = cx - CHAIR_W / 2, cx + CHAIR_W / 2, cz - CHAIR_D / 2, cz + CHAIR_D / 2
+    seat, leg = 0.05, 0.04
+    box(x0, x1, CHAIR_SEAT_H - seat, CHAIR_SEAT_H, z0, z1, CHAIR_COLOR)
+    box(x0, x1, CHAIR_SEAT_H, CHAIR_BACK_H, z1 - 0.05, z1, CHAIR_COLOR)  # backrest, south side
+    for lx0, lx1 in ((x0, x0 + leg), (x1 - leg, x1)):
+        for lz0, lz1 in ((z0, z0 + leg), (z1 - leg, z1)):
+            box(lx0, lx1, 0, CHAIR_SEAT_H - seat, lz0, lz1, CHAIR_COLOR)
+
+
+def build_classroom_furniture(room, t):
+    """Teacher desk at the north wall, then rows of student desks with chairs."""
+    x, z = room["x"], room["z"]
+    w, d = room["width"], room["depth"]
+    x0, x1 = x + t + 0.5, x + w - t - 0.5
+    z0, z1 = z + t + 0.5, z + d - t - 0.5
+    if x1 - x0 < TEACHER_DESK_W or z1 - z0 < 2.0:
+        return  # room too small for furniture
+    cx = (x0 + x1) / 2
+    build_desk(cx, z0 + TEACHER_DESK_D / 2, TEACHER_DESK_W, TEACHER_DESK_D, DESK_H)
+
+    cols = int((x1 - x0 - DESK_W) // COL_PITCH) + 1
+    first_x = cx - (cols - 1) * COL_PITCH / 2
+    row_z = z0 + TEACHER_DESK_D + 0.8 + DESK_D / 2
+    while row_z + 0.75 <= z1 - 0.5:
+        for c in range(cols):
+            desk_x = first_x + c * COL_PITCH
+            build_desk(desk_x, row_z, DESK_W, DESK_D, DESK_H)
+            build_chair(desk_x, row_z + DESK_D / 2 + CHAIR_D / 2 - 0.05)
+        row_z += ROW_PITCH
 
 def build_room(room):
     x, z = room["x"], room["z"]
@@ -96,6 +145,8 @@ def build_room(room):
     build_wall("x", x, x + w, z + d - t, z + d, h, kinds.get("SOUTH"))
     build_wall("z", z + t, z + d - t, x, x + t, h, kinds.get("WEST"))
     build_wall("z", z + t, z + d - t, x + w - t, x + w, h, kinds.get("EAST"))
+    if room["type"] == "classroom":
+        build_classroom_furniture(room, t)
 
 
 def build_scene():
