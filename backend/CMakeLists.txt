@@ -9,7 +9,8 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 include(FetchContent)
 set(CMAKE_POLICY_VERSION_MINIMUM 3.5)  # lets older CMake files build under CMake 4
 FetchContent_Declare(json
-  URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz)
+  URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
+  DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
 FetchContent_MakeAvailable(json)
 
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
@@ -32,7 +33,7 @@ add_executable(schoolc src/cli_main.cpp)
 target_link_libraries(schoolc PRIVATE schoolc_core)
 
 enable_testing()
-foreach(t automaton lexer parser semantic compile)
+foreach(t automaton lexer parser semantic compile translator)
   add_executable(test_${t} tests/test_${t}.cpp)
   target_link_libraries(test_${t} PRIVATE schoolc_core)
   add_test(NAME ${t} COMMAND test_${t})
