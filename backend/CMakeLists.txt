@@ -13,6 +13,7 @@ add_library(schoolc_core
   src/automaton.cpp
   src/lexer.cpp
     src/parser.cpp
+     src/semantic.cpp
 )
 target_include_directories(schoolc_core PUBLIC include)
 
@@ -28,3 +29,6 @@ add_test(NAME lexer COMMAND test_lexer)
 add_executable(test_parser tests/test_parser.cpp)
 target_link_libraries(test_parser PRIVATE schoolc_core)
 add_test(NAME parser COMMAND test_parser)
+add_executable(test_semantic tests/test_semantic.cpp)
+target_link_libraries(test_semantic PRIVATE schoolc_core)
+add_test(NAME semantic COMMAND test_semantic)
