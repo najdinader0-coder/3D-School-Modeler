@@ -15,8 +15,7 @@ export type TokenInfo = {
 };
 
 export type ParseTreeNode = {
-  name: string;
-  value?: string | number | boolean | null;
+  label: string;
   children?: ParseTreeNode[];
 };
 
@@ -26,11 +25,6 @@ export type TranslationResult = {
   code: string;
 };
 
-export type AutomatonState = {
-  id: string;
-  isStart?: boolean;
-  isAccept?: boolean;
-};
 
 export type AutomatonTransition = {
   from: string;
@@ -40,11 +34,14 @@ export type AutomatonTransition = {
 
 export type AutomatonInfo = {
   id: string;
-  name?: string;
-  alphabet?: string[];
-  states?: AutomatonState[];
-  transitions?: AutomatonTransition[];
+  name: string;
+  states: string[];
+  alphabet: string[];
+  startState: string;
+  acceptStates: string[];
+  transitions: AutomatonTransition[];
 };
+
 
 export type CompileResponse = {
   success: boolean;
