@@ -146,7 +146,7 @@ export default function SchoolScene({
           maxPolarAngle={Math.PI / 2.1}
         />
       ) : (
-        <FirstPersonController />
+        <FirstPersonController school={school} />
       )}
     </>
   );
