@@ -1,5 +1,8 @@
+
 import { OrbitControls } from "@react-three/drei";
 import Room from "./Room";
+import ClassroomFurniture from "./ClassroomFurniture";
+import FirstPersonController from "./FirstPersonController";
 
 import { sampleSchool } from "../../data/sampleSchool";
 import type { SchoolModel, RoomType } from "../../types/school";
@@ -13,12 +16,17 @@ const roomColors: Record<RoomType, string> = {
   hallway: "#cbd5e1",
 };
 
+// Camera modes
+export type ViewMode = "orbit" | "walk";
+
 type SchoolSceneProps = {
   school?: SchoolModel;
+  viewMode?: ViewMode;
 };
 
 export default function SchoolScene({
   school = sampleSchool,
+  viewMode = "orbit",
 }: SchoolSceneProps) {
   return (
     <>
@@ -55,7 +63,7 @@ export default function SchoolScene({
         ]}
       />
 
-      {/* Generate all rooms dynamically */}
+      {/* Generate school dynamically */}
       {school.rooms.map((room) => {
         // Find all doors belonging to this room
         const doorSides = school.openings
@@ -89,36 +97,57 @@ export default function SchoolScene({
               <boxGeometry
                 args={[room.width, 0.1, room.depth]}
               />
-              <meshStandardMaterial color={roomColors.hallway} />
+              <meshStandardMaterial
+                color={roomColors.hallway}
+              />
             </mesh>
           );
         }
 
-        // Generate classrooms, labs, libraries, and offices
         return (
-          <Room
-            key={room.id}
-            name={room.id}
-            x={room.x}
-            z={room.z}
-            width={room.width}
-            depth={room.depth}
-            height={room.height}
-            color={roomColors[room.type]}
-            doorSides={doorSides}
-            windowSides={windowSides}
-          />
+          <group key={room.id}>
+            {/* Room with walls, doors, and windows */}
+            <Room
+              name={room.id}
+              x={room.x}
+              z={room.z}
+              width={room.width}
+              depth={room.depth}
+              height={room.height}
+              color={roomColors[room.type]}
+              doorSides={doorSides}
+              windowSides={windowSides}
+            />
+
+            {/* Automatically add furniture to classrooms */}
+            {room.type === "classroom" && (
+              <ClassroomFurniture
+                x={room.x}
+                z={room.z}
+                width={room.width}
+                depth={room.depth}
+              />
+            )}
+          </group>
         );
       })}
 
       {/* Camera controls */}
-      <OrbitControls
-        makeDefault
-        target={[school.width / 2, 0, school.depth / 2]}
-        minDistance={5}
-        maxDistance={80}
-        maxPolarAngle={Math.PI / 2.1}
-      />
+      {viewMode === "orbit" ? (
+        <OrbitControls
+          makeDefault
+          target={[
+            school.width / 2,
+            0,
+            school.depth / 2,
+          ]}
+          minDistance={5}
+          maxDistance={80}
+          maxPolarAngle={Math.PI / 2.1}
+        />
+      ) : (
+        <FirstPersonController />
+      )}
     </>
   );
 }
