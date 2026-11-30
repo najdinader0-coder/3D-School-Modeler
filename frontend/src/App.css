@@ -1,184 +1,832 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
 
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+/* Main application */
+
+* {
+  box-sizing: border-box;
 }
 
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
-}
-
-#center {
+.app {
+  width: 100%;
+  height: 100vh;
   display: flex;
   flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
+  background: #101827;
+  color: white;
 }
 
-#next-steps {
+/* Header */
+
+.topbar {
+  padding: 16px 30px;
+  background: #192638;
+  color: white;
+  flex-shrink: 0;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.topbar p {
+  margin: 5px 0 0;
+  color: #a8b6ca;
+}
+
+/* Camera toolbar */
+
+.view-toolbar {
   display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 24px;
+  background: #243449;
+  color: white;
+  flex-shrink: 0;
 }
 
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
+.view-button {
+  padding: 10px 18px;
+  border: 1px solid #49617b;
+  border-radius: 6px;
+  background: #354b65;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-#next-steps ul {
-  list-style: none;
-  padding: 0;
+.view-button:hover:not(:disabled) {
+  background: #496987;
+}
+
+.view-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.start-walk {
+  background: #15803d;
+  border-color: #16a34a;
+}
+
+.walk-help {
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+/* Main workspace */
+
+.workspace {
   display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
 }
 
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
+/* Left panel */
+
+.left-panel {
+  width: 38%;
+  min-width: 320px;
+  max-width: 520px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #111827;
+  border-right: 1px solid #334155;
 }
 
-.ticks {
-  position: relative;
+/* SchoolLang editor */
+
+.schoollang-editor {
   width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #111827;
+  border-right: none;
+  overflow: hidden;
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
+.editor-header {
+  padding: 18px 20px;
+  background: #1e293b;
+  border-bottom: 1px solid #334155;
+  flex-shrink: 0;
+}
+
+.editor-header h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.editor-header span {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* Source code input */
+
+.code-input {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  padding: 20px;
+  border: none;
+  outline: none;
+  resize: none;
+  overflow: auto;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  tab-size: 4;
+}
+
+.code-input:focus {
+  background: #101d33;
+}
+
+/* Editor footer */
+
+.editor-footer {
+  padding: 15px 20px;
+  background: #1e293b;
+  border-top: 1px solid #334155;
+  flex-shrink: 0;
+}
+
+.compile-button {
+  width: 100%;
+  padding: 13px 18px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.compile-button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.compile-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Compiler status panel */
+
+.compile-results {
+  padding: 16px 20px;
+  background: #0f172a;
+  border-top: 1px solid #334155;
+  color: #e2e8f0;
+  flex-shrink: 0;
+}
+
+.compile-results h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.compile-success {
+  padding: 12px;
+  border-radius: 6px;
+  background: #14532d;
+  color: #dcfce7;
+}
+
+.compile-error {
+  padding: 12px;
+  border-radius: 6px;
+  background: #7f1d1d;
+  color: #fee2e2;
+  overflow-wrap: anywhere;
+}
+
+.compile-idle {
+  padding: 12px;
+  border-radius: 6px;
+  background: #1e293b;
+  color: #cbd5e1;
+}
+
+/* 3D preview */
+
+.viewport {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background: #d6e6d0;
+}
+
+/* Room labels */
+
+.room-label {
+  background: white;
+  color: #172033;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+  .workspace {
+    flex-direction: column;
+    overflow: auto;
   }
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
+  .left-panel {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    height: 400px;
+    flex: 0 0 400px;
+    border-right: none;
+    border-bottom: 1px solid #334155;
   }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
+
+  .schoollang-editor {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .viewport {
+    min-height: 350px;
+    flex: 1 0 350px;
+  }
+}
+
+
+/* Lexical Analysis Tokens Panel */
+
+.tokens-panel {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  max-height: 240px;
+  min-height: 0;
+  background: #111827;
+  border-top: 1px solid #334155;
+  color: #e2e8f0;
+}
+
+.tokens-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #1e293b;
+}
+
+.tokens-header h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.tokens-header span {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.tokens-empty {
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+.tokens-table-container {
+  min-height: 0;
+  overflow: auto;
+}
+
+.tokens-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: left;
+}
+
+.tokens-table th,
+.tokens-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #334155;
+  white-space: nowrap;
+}
+
+.tokens-table th {
+  position: sticky;
+  top: 0;
+  background: #243449;
+  color: #cbd5e1;
+  z-index: 1;
+}
+
+.tokens-table tr:hover {
+  background: #1e293b;
+}
+
+.token-type {
+  color: #93c5fd;
+  font-weight: 600;
+}
+
+.tokens-table code {
+  font-family: Consolas, monospace;
+  color: #fbbf24;
+}
+
+/* Keep the source editor comfortable to use */
+
+.left-panel {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.left-panel .schoollang-editor {
+  flex: 0 0 340px;
+  min-height: 340px;
+}
+
+.tokens-panel {
+  flex-shrink: 0;
+} 
+
+
+/* Bigger editor and scrollable left panel */
+
+.left-panel {
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #64748b #111827;
+}
+
+/* Larger SchoolLang editor */
+
+.left-panel .schoollang-editor {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  height: 500px;
+  min-height: 500px;
+  flex: 0 0 500px;
+}
+
+/* Bigger Tokens Panel with all tokens visible */
+
+.tokens-panel {
+  height: auto;
+  max-height: none;
+  min-height: 0;
+  flex: 0 0 auto;
+  overflow: visible;
+}
+
+/* Scroll the whole left panel instead of
+   using a separate vertical scrollbar for tokens */
+
+.tokens-table-container {
+  overflow-x: auto;
+  overflow-y: visible;
+  max-height: none;
+}
+
+/* Keep the compiler status visible in the flow */
+
+.compile-results {
+  flex-shrink: 0;
+}
+
+
+/* Parse Tree Visualization */
+
+.parse-tree-panel {
+  background: #111827;
+  color: #e2e8f0;
+  border-top: 1px solid #334155;
+  flex-shrink: 0;
+}
+
+.parse-tree-header {
+  padding: 15px 20px;
+  background: #1e293b;
+}
+
+.parse-tree-header h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.parse-tree-empty {
+  padding: 20px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.parse-tree-container {
+  padding: 20px;
+  overflow-x: auto;
+}
+
+.parse-tree-root,
+.parse-tree-children {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.parse-tree-children {
+  margin-left: 18px;
+  padding-left: 18px;
+  border-left: 2px solid #475569;
+}
+
+.parse-tree-item {
+  position: relative;
+  padding-top: 8px;
+  padding-bottom: 4px;
+}
+
+.parse-tree-children > .parse-tree-item::before {
+  content: "";
+  position: absolute;
+  top: 23px;
+  left: -18px;
+  width: 18px;
+  border-top: 2px solid #475569;
+}
+
+.parse-tree-node {
+  display: inline-block;
+  padding: 9px 14px;
+  border: 1px solid #3b82f6;
+  border-radius: 7px;
+  background: #1e3a5f;
+  color: #dbeafe;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+summary.parse-tree-node {
+  cursor: pointer;
+}
+
+summary.parse-tree-node:hover {
+  background: #1d4ed8;
+}
+
+.parse-tree-leaf {
+  border-color: #059669;
+  background: #064e3b;
+  color: #d1fae5;
+}
+
+.parse-tree-branch {
+  margin-bottom: 4px;
+}
+
+.parse-tree-branch[open] > summary {
+  background: #1e40af;
+}
+
+
+/* DFA / Automata Visualization */
+
+.automata-panel {
+  background: #111827;
+  color: #e2e8f0;
+  border-top: 1px solid #334155;
+  flex-shrink: 0;
+}
+
+.automata-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 20px;
+  background: #1e293b;
+}
+
+.automata-header h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.automata-header span {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.automata-empty {
+  padding: 20px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.automata-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.automata-content label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.automata-content select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  background: #1e293b;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.automata-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 260px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+}
+
+.automata-description {
+  margin: 0;
+  padding: 10px 12px;
+  background: #1e293b;
+  border-radius: 6px;
+  color: #cbd5e1;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.automata-description strong {
+  color: #93c5fd;
+}
+
+/* Improved DFA diagram layout */
+
+.automata-diagram-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: 8px;
+  background: #0f172a;
+  border: 1px solid #334155;
+}
+
+.automata-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  border: none;
+  background: transparent;
+}
+
+
+/* Generated Python Code Panel */
+
+.translation-panel {
+  background: #111827;
+  color: #e2e8f0;
+  border-top: 1px solid #334155;
+  flex-shrink: 0;
+}
+
+.translation-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 20px;
+  background: #1e293b;
+}
+
+.translation-header h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.copy-code-button {
+  padding: 8px 14px;
+  background: #2563eb;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.copy-code-button:hover {
+  background: #1d4ed8;
+}
+
+.translation-empty {
+  padding: 20px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.translation-content {
+  padding: 16px;
+}
+
+.translation-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.translation-info span {
+  padding: 7px 11px;
+  border-radius: 5px;
+  background: #1e3a5f;
+  color: #bfdbfe;
+  font-size: 12px;
+}
+
+.translation-code {
+  max-height: 500px;
+  margin: 0;
+  padding: 18px;
+  overflow: auto;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  color: #d1fae5;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  tab-size: 4;
+}
+
+.translation-code code {
+  font-family: inherit;
+}
+
+
+/* =====================================
+   COMPILER NAVIGATION BAR
+===================================== */
+
+.compiler-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px;
+  background: #1e293b;
+  border-bottom: 1px solid #334155;
+  overflow-x: auto;
+  flex-shrink: 0;
+  scrollbar-width: thin;
+}
+
+.compiler-tab {
+  flex: 0 0 auto;
+  padding: 11px 14px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+
+.compiler-tab:hover {
+  background: #334155;
+  color: white;
+}
+
+.compiler-tab.active {
+  background: #2563eb;
+  color: white;
+}
+
+.compiler-tab:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+/* =====================================
+   PANEL LAYOUT
+===================================== */
+
+/* Stop scrolling the entire left side */
+.left-panel {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Only display the selected compiler panel */
+.compiler-panel-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* SchoolLang editor fills the available space */
+.compiler-panel-content .schoollang-editor {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  flex: 1 1 auto;
+  border: none;
+}
+
+/* Tokens panel fills the available space */
+.compiler-panel-content .tokens-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  max-height: none;
+  overflow: hidden;
+}
+
+.compiler-panel-content .tokens-table-container {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overflow: auto;
+}
+
+/* Parse Tree fills the panel */
+.compiler-panel-content .parse-tree-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* DFA diagram fills the panel */
+.compiler-panel-content .automata-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* Python translation fills the panel */
+.compiler-panel-content .translation-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* Keep compiler status at the bottom */
+.compile-results {
+  flex-shrink: 0;
+  padding: 12px 16px;
+}
+
+.compile-results h3 {
+  margin-bottom: 8px;
+}
+
+/* Smaller screens */
+@media (max-width: 768px) {
+  .compiler-tabs {
+    padding: 8px;
+  }
+
+  .compiler-tab {
+    padding: 10px 12px;
+    font-size: 12px;
   }
 }
