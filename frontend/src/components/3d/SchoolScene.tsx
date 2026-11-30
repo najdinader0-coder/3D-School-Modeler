@@ -2,6 +2,9 @@
 import { OrbitControls } from "@react-three/drei";
 import Room from "./Room";
 import ClassroomFurniture from "./ClassroomFurniture";
+import OfficeFurniture from "./OfficeFurniture";
+import LabFurniture from "./LabFurniture";
+import LibraryFurniture from "./LibraryFurniture";
 import FirstPersonController from "./FirstPersonController";
 
 import { sampleSchool } from "../../data/sampleSchool";
@@ -127,6 +130,15 @@ export default function SchoolScene({
                 width={room.width}
                 depth={room.depth}
               />
+            )}
+            {room.type === "office" && (
+              <OfficeFurniture {...room} doorSides={doorSides} />
+            )}
+            {room.type === "lab" && (
+              <LabFurniture {...room} doorSides={doorSides} />
+            )}
+            {room.type === "library" && (
+              <LibraryFurniture {...room} doorSides={doorSides} />
             )}
           </group>
         );

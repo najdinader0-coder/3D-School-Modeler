@@ -3,6 +3,12 @@ import type {
   SchoolModel,
   WallSide,
 } from "../types/school";
+import {
+  getLabLayout,
+  getLibraryLayout,
+  getOfficeLayout,
+  type FurnitureItem,
+} from "../components/3d/furnitureLayouts";
 
 export type WallCollider = {
   minX: number;
@@ -184,7 +190,29 @@ export function buildFurnitureColliders(
   };
 
   for (const room of school.rooms) {
-    // Only classrooms have automatic furniture
+    const doorSides = school.openings
+      .filter((opening) => opening.roomId === room.id && opening.type === "door")
+      .map((opening) => opening.side);
+
+    const addNewFurniture = (items: FurnitureItem[]) => {
+      items.filter((item) => item.blocksPlayer !== false).forEach((item) =>
+        addFurniture(item.x, item.z, item.width, item.depth)
+      );
+    };
+
+    if (room.type === "office") {
+      addNewFurniture(getOfficeLayout(room, doorSides));
+      continue;
+    }
+    if (room.type === "lab") {
+      addNewFurniture(getLabLayout(room, doorSides));
+      continue;
+    }
+    if (room.type === "library") {
+      addNewFurniture(getLibraryLayout(room, doorSides));
+      continue;
+    }
+    // Existing classroom furniture arrangement is unchanged.
     if (room.type !== "classroom") continue;
 
     const { x, z, width, depth } = room;
