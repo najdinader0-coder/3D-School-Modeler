@@ -1,0 +1,23 @@
+# Workspace and editor state
+.vscode/
+.idea/
+.DS_Store
+
+# Frontend build and dependency artifacts
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+
+# Backend build and generated artifacts
+backend/build/
+backend/__pycache__/
+backend/*.pyc
+backend/generated_school*.py
+generated_school*.py
+
+# Local configuration and logs
+.env
+.env.*
+!.env.example
+*.local
+*.log
